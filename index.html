@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiwan Wong</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one editorial text column. Statement, then research as label-left rows, vision, news, publications. Hairlines only, no images or cards. */
+:root{--bg:#f7f8f8;--ink:#15202a;--muted:#5d6b75;--rule:#d6dcdf;--fill:#eceff0;--accent:#0b6e63;
+--display:"Newsreader",Georgia,"Times New Roman",serif;--body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10171c;--ink:#e3e9ec;--muted:#93a2ab;--rule:#28343c;--fill:#182228;--accent:#62c2b3}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10171c;--ink:#e3e9ec;--muted:#93a2ab;--rule:#28343c;--fill:#182228;--accent:#62c2b3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+a:hover{text-decoration-color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+h1,h2,h3{text-wrap:balance;margin:0;font-weight:500}p{margin:0}
+.page{max-width:920px;margin:0 auto;padding:0 24px 72px;display:flex;flex-direction:column;gap:72px}
+section{scroll-margin-top:24px}
+h2{font:500 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-bottom:12px;border-bottom:1px solid var(--rule)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 24px;padding:24px 0 0;margin-bottom:-24px}
+.top .who{font:500 18px var(--display)}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:14.5px}
+.top nav a{color:var(--muted);text-decoration:none}.top nav a:hover{color:var(--accent)}
+.intro{display:block}
+.intro .kicker{font:500 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.intro h1{font:500 48px/1.05 var(--display);letter-spacing:-.012em;margin-top:10px}
+.intro .role{color:var(--muted);margin-top:10px}
+.intro .lede{font:400 23px/1.42 var(--display);margin-top:26px;max-width:30em}
+.intro .bio{display:flex;flex-direction:column;gap:14px;margin-top:18px;max-width:62ch}
+.links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:24px;font-size:15px;align-items:baseline}
+.links .addr{font:400 13px var(--mono);color:var(--muted)}
+</style>
+<header class="top">
+  <span class="who">Kiwan Wong</span>
+  <nav aria-label="Sections">
+    <a href="#research">Research</a><a href="#vision">Vision</a><a href="#publications">Publications</a>
+  </nav>
+</header>
+
+<section class="intro" id="about">
+  <div>
+    <div class="kicker">Constraint-Aware Physical AI</div>
+    <h1>Kiwan Wong</h1>
+    <p class="role">PhD candidate, MIT CSAIL · Distributed Robotics Laboratory</p>
+    <p class="lede">My research focuses on constraint-aware learning for Physical AI. I aim to develop robots and foundation models that learn, adapt, and act under physical and safety constraints.</p>
+    <div class="bio">
+      <p>My work spans structured constraint learning, differentiable world models for robot learning, dynamics-aware humanoid control, and inference-time steering of foundation models. I am particularly interested in integrating physical reasoning and constraints into learned representations, policies, and adaptation mechanisms, so they are part of the model and not a correction applied afterwards.</p>
+      <p>I am a robot learning researcher with a foundation in control theory. I am a PhD candidate in Mechanical Engineering at MIT, with a minor in Statistics, and a member of the Distributed Robotics Laboratory at MIT CSAIL, advised by Professor Daniela Rus. I hold an M.S. in Robotics, Systems and Control from ETH Zürich and a B.S. in Aerospace Engineering from HKUST.</p>
+    </div>
+    <div class="links">
+      <a href="https://scholar.google.com/citations?user=-TaY5OYAAAAJ&hl=en">Google Scholar</a>
+      <a href="mailto:kiwan588@mit.edu">Email</a>
+      <span class="addr">kiwan588@mit.edu</span>
+    </div>
+  </div>
+</section>
+
+<style>
+.feat,.minor{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;padding:28px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+@media (max-width:720px){.feat,.minor{grid-template-columns:1fr;gap:6px}}
+.area{font:500 12px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.feat h3{font:500 25px/1.2 var(--display)}
+.status{font:400 12.5px var(--mono);color:var(--muted);margin-top:8px}
+.desc{margin-top:12px;color:var(--ink);font-size:15.5px;max-width:58ch}
+.desc+.desc{margin-top:10px}
+.more{margin-top:14px;font-size:15px}
+.minor h3{font:500 21px/1.25 var(--display)}
+.minor .desc{font-size:15px}
+.found{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;padding:28px 0 0}
+@media (max-width:720px){.found{grid-template-columns:1fr;gap:10px}}
+.found p{max-width:62ch;font-size:15.5px}.found p+p{margin-top:10px}
+</style>
+<section id="research">
+  <h2>Research</h2>
+
+  <article class="feat">
+      <span class="area">Structured Constraint Learning</span>
+    <div>
+      <h3>PoSafeNet: Structured Safety Learning via Compositional Projection</h3>
+      <p class="status">NeurIPS 2026 · First author</p>
+      <p class="desc">A differentiable safety architecture that composes partially ordered constraints through closed-form projections, enabling end-to-end policy learning without quadratic programming. Evaluated across navigation, manipulation, and autonomous driving, with up to 31.5× speedup over differentiable QP-based safety layers.</p>
+      <p class="more"><a href="https://kwwnoob.github.io/PoSafeNet-website/">Project website</a></p>
+    </div>
+  </article>
+
+  <article class="feat">
+      <span class="area">World Models &amp; Humanoid Learning</span>
+    <div>
+      <h3>MimicRetarget: Dynamic Motion Retargeting through Differentiable Policy Learning</h3>
+      <p class="status">Submitted to RSS 2027 · Under review</p>
+      <p class="desc">A dynamic retargeting framework that uses a differentiable world model to train a single humanoid tracking policy directly from human demonstrations. To handle changing dynamics, the policy's critic guides adaptation of the reference's root displacement and timing, with explicit fidelity terms, while the trained policy stays fixed.</p>
+      <p class="desc">On a simulated Unitree G1, body orientation error drops from 17.2° to 14.0° compared with tracking geometrically retargeted references. At a ground friction held out from training, reference adaptation reduces the fall rate from 3.29% to 0.74% without retraining. World-model learning used about 53% less training time than PPO at the reported budgets.</p>
+    </div>
+  </article>
+
+    <article class="minor">
+      <span class="area">Foundation Model Steering</span>
+    <div>
+      <h3>BarrierSteer: LLM Safety via Learning Barrier Steering</h3>
+      <p class="status">NeurIPS 2026</p>
+      <p class="desc">Learns control barrier functions in the latent space of foundation models, enabling inference-time safety steering without retraining the underlying model. Steering vision-language-action models is a possible extension that has not yet been validated experimentally.</p>
+    </div>
+  </article>
+    <article class="minor">
+      <span class="area">Safe Reinforcement Learning</span>
+    <div>
+      <h3>Poset-Structured Safety Shield for Filtering Reinforcement Learning</h3>
+      <p class="status">Submitted to ICRA 2027 · Under review</p>
+      <p class="desc">A structured safety shield that incorporates prioritized constraints into reinforcement learning, filtering actions during exploration and policy training.</p>
+    </div>
+  </article>
+
+  <div class="found">
+    <span class="area">Safety-Critical Control</span>
+    <div>
+      <p>My earlier work is in control theory and soft robotics, and it is the technical base for the learning research above. It includes a closed-form CLF–CBF controller for whole-body collision avoidance in soft continuum robots (RoboSoft 2026), contact-aware safety using high-order control barrier and Lyapunov functions (RA-L), and adaptive weighted barrier functions for a hyper-redundant robot (submitted to ICRA 2027).</p>
+      <p>On the learning-based control side, I have worked on meta-adaptive Koopman operators for model predictive control (Automatica) and robust learning-based control validated on a soft robotic manipulator (TNNLS).</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.vision>p{max-width:62ch;margin-top:22px}
+.dirs{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;counter-reset:d}
+@media (max-width:620px){.dirs{grid-template-columns:1fr}}
+.dirs li{counter-increment:d;padding:14px 0;border-top:1px solid var(--rule);display:flex;gap:14px;align-items:baseline;font:400 19px/1.35 var(--display)}
+.dirs li::before{content:"0" counter(d);font:400 12px var(--mono);color:var(--muted)}
+</style>
+<section id="vision" class="vision">
+  <h2>Research vision</h2>
+  <p>The projects above put constraints into policies, world models, and latent representations one at a time. My long-term goal is to bring these together, so that physical and safety constraints shape learning, adaptation, and inference instead of being enforced by post-hoc correction. These are directions I plan to pursue, not completed work.</p>
+  <ol class="dirs">
+    <li>Physically grounded world models for robot learning</li>
+    <li>Constraint-aware generative robot policies</li>
+    <li>Dynamics-aware humanoid learning and adaptation</li>
+    <li>Physical reasoning and safety in robot foundation models</li>
+  </ol>
+</section>
+
+<style>
+.grp{font:500 21px var(--display);margin:30px 0 2px}
+.pubs{list-style:none;margin:0;padding:0}
+.pubs li{padding:14px 0;border-bottom:1px solid var(--rule)}
+.pubs .t{font-weight:500;line-height:1.45}
+.pubs .a{font-size:14.5px;color:var(--muted);margin-top:3px}
+.pubs .a b{color:var(--ink);font-weight:600}
+.pubs .v{font-size:14.5px;font-style:italic;margin-top:2px}
+.pubs .v span{font-style:normal;color:var(--muted)}
+.note{font-size:13.5px;color:var(--muted);margin-top:14px}
+footer{border-top:1px solid var(--rule);padding-top:18px;font:400 12.5px/1.7 var(--mono);color:var(--muted)}
+</style>
+<section id="publications">
+  <h2>Selected publications</h2>
+
+  <h3 class="grp">Accepted</h3>
+  <ul class="pubs">
+    <li><div class="t">PoSafeNet: Structured Safety Learning via Compositional Projection</div><div class="a"><b>Kiwan Wong</b>, Wei Xiao, Daniela Rus</div><div class="v">NeurIPS, 2026 <span>· <a href="https://kwwnoob.github.io/PoSafeNet-website/">project website</a></span></div></li>
+    <li><div class="t">BarrierSteer: LLM Safety via Learning Barrier Steering</div><div class="a">Thanh Q Tran*, Arun Verma*, <b>Kiwan Wong</b>, Bryan Kian Hsiang Low, Daniela Rus, Wei Xiao</div><div class="v">NeurIPS, 2026</div></li>
+  </ul>
+
+  <h3 class="grp">Published</h3>
+  <ul class="pubs">
+    <li><div class="t">A Closed-Form CLF–CBF Controller for Whole-Body Soft Continuum Robot Collision Avoidance</div><div class="a"><b>Kiwan Wong</b>, Maximilian Stölzle, Wei Xiao, Daniela Rus</div><div class="v">IEEE-RAS International Conference on Soft Robotics (RoboSoft), 2026</div></li>
+    <li><div class="t">MAKO: Meta-Adaptive Koopman Operators for Learning-Based Model Predictive Control of Parametrically Uncertain Nonlinear Systems</div><div class="a">Minghao Han, <b>Kiwan Wong</b>, et al.</div><div class="v">Automatica</div></li>
+    <li><div class="t">Contact-Aware Safety in Soft Robots Using High-Order Control Barrier and Lyapunov Functions</div><div class="a"><b>Kiwan Wong</b>, Maximilian Stölzle, Wei Xiao, Cosimo Della Santina, Daniela Rus, Gioele Zardini</div><div class="v">IEEE Robotics and Automation Letters (RA-L)</div></li>
+    <li><div class="t">An Ingestible, Battery-Free, Tissue-Adhering Robotic Interface for Non-Invasive and Chronic Electrostimulation in the Gut</div><div class="a">Kewang Nan*, <b>Kiwan Wong</b>*, et al.</div><div class="v">Nature Communications <span>· co-first author</span></div></li>
+    <li><div class="t">Robust Learning-Based Control for Uncertain Nonlinear Systems with Validation on a Soft Robotic Manipulator</div><div class="a">Minghao Han, <b>Kiwan Wong</b>, Jacob Euler-Rolle, Lixian Zhang, Robert K. Katzschmann</div><div class="v">IEEE Transactions on Neural Networks and Learning Systems (TNNLS)</div></li>
+  </ul>
+
+  <h3 class="grp">Submitted</h3>
+  <ul class="pubs">
+    <li><div class="t">MimicRetarget: Dynamic Motion Retargeting through Differentiable Policy Learning</div><div class="a">Author list withheld during anonymous review</div><div class="v">Submitted to RSS 2027</div></li>
+    <li><div class="t">Poset-Structured Safety Shield for Filtering Reinforcement Learning</div><div class="a"><b>Kiwan Wong</b>, Maximilian Stölzle, Wei Xiao, Daniela Rus</div><div class="v">Submitted to ICRA 2027</div></li>
+    <li><div class="t">Safety Control of a Hyper-redundant Robot via Adaptive Weighted Control Barrier Functions</div><div class="a">Zijian Cai*, <b>Kiwan Wong</b>*, Wenci Xin, Wei Xiao, Daniela Rus, Cecilia Laschi</div><div class="v">Submitted to ICRA 2027 <span>· co-first author</span></div></li>
+  </ul>
+  <p class="note">* Equal contribution. Full list on <a href="https://scholar.google.com/citations?user=-TaY5OYAAAAJ&hl=en">Google Scholar</a>.</p>
+</section>
+
+<footer>MIT CSAIL, 32 Vassar Street, Cambridge, MA 02139, USA<br>Last updated December 2026</footer>
+
+</div>
+</body>
+</html>
